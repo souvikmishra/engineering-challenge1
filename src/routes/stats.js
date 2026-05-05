@@ -1,6 +1,7 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const { mean } = require('../utils/stats');
 const router = express.Router();
 const DATA_PATH = path.join(__dirname, '../data/items.json');
 
@@ -10,10 +11,9 @@ router.get('/', (req, res, next) => {
     if (err) return next(err);
 
     const items = JSON.parse(raw);
-    // Intentional heavy CPU calculation
     const stats = {
       total: items.length,
-      averagePrice: items.reduce((acc, cur) => acc + cur.price, 0) / items.length
+      averagePrice: mean(items.map((i) => i.price)),
     };
 
     res.json(stats);
