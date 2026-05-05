@@ -50,7 +50,15 @@ router.get('/:id', async (req, res, next) => {
 // POST /api/items
 router.post('/', async (req, res, next) => {
   try {
-    // TODO: Validate payload (intentional omission)
+    const { name, price } = req.body;
+
+    if (!name || typeof name !== 'string') {
+      return res.status(400).json({ error: '"name" is required and must be a string' });
+    }
+    if (price == null || typeof price !== 'number') {
+      return res.status(400).json({ error: '"price" is required and must be a number' });
+    }
+
     const item = req.body;
     const data = await readData();
     item.id = Date.now();
