@@ -38,6 +38,7 @@ function findAvailablePort(startPort, maxPort = startPort + 50) {
     // Routes
     app.use('/api/items', require('./routes/items'));
     app.use('/api/stats', require('./routes/stats'));
+    app.use('/api/usdc', require('./routes/usdc'));
 
     if (process.env.MONGO_URI) {
         require('./config/dbHandler.js').connect();
