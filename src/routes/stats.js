@@ -3,7 +3,7 @@ const fs = require('fs').promises;
 const path = require('path');
 const { mean } = require('../utils/stats');
 const router = express.Router();
-const DATA_PATH = path.join(__dirname, '../data/items.json');
+const DATA_PATH = path.join(__dirname, '../../data/items.json');
 
 // GET /api/stats
 router.get('/', async (req, res, next) => {
